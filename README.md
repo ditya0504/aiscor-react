@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AISCOR – React Website
 
 A responsive React (Vite) recreation of the AISCOR marketing website: sticky header with mobile menu, technologies strip, services, statistics, project carousel, process, why-choose-us, testimonials carousel, industries hexagon grid, client logos, contact CTA and footer, plus Services, Company, Blog and Contact pages.
@@ -61,3 +62,6 @@ The form validates name, email, optional phone, service and message. There is no
 - The thumbnails, technology logos and client logos in `public/images/` were cut from the reference screenshot. Replace them with the original full-resolution files from the AISCOR media library for the sharpest result (keep the same file names).
 - The testimonial cards use the review text visible on the reference page, truncated as on the original. Paste the full reviews and reviewer names into `src/data.js` if you have them.
 - Fonts (Plus Jakarta Sans, Inter) load from Google Fonts.
+=======
+# aiscor-react
+>>>>>>> 8d16369e8b778aafd8d307117c6c64ec8e231a74
