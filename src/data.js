@@ -1,20 +1,22 @@
+
 export const PHONE_DISPLAY = '+65 8953 1551';
 export const PHONE_HREF = 'tel:+6589531551';
 export const EMAIL = 'Info@aiscor.com';
+
+// =====================================
+// GITHUB PAGES IMAGE PATH HELPER
+// =====================================
+
+const asset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 // =====================================
 // NAVIGATION LINKS
 // =====================================
 
 export const NAV_LINKS = [
-  {
-    label: 'Home',
-    to: '/',
-  },
-  {
-    label: 'Company',
-    to: '/company',
-  },
+  { label: 'Home', to: '/' },
+  { label: 'Company', to: '/company' },
   {
     label: 'Services',
     to: '/services',
@@ -29,28 +31,13 @@ export const NAV_LINKS = [
     label: 'Business Solution For',
     to: '/clothing',
     submenu: [
-      {
-        label: 'Clothing',
-        to: '/clothing',
-      },
-      {
-        label: 'Real Estate',
-        to: '/real-estate',
-      },
-      {
-        label: 'Beauty Services',
-        to: '/beauty-services',
-      },
+      { label: 'Clothing', to: '/clothing' },
+      { label: 'Real Estate', to: '/real-estate' },
+      { label: 'Beauty Services', to: '/beauty-services' },
     ],
   },
-  {
-    label: 'Blogs',
-    to: '/blog',
-  },
-  {
-    label: 'Contact',
-    to: '/contact',
-  },
+  { label: 'Blogs', to: '/blog' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 // =====================================
@@ -58,11 +45,11 @@ export const NAV_LINKS = [
 // =====================================
 
 export const TECHNOLOGIES = [
-  { name: 'Instagram', img: '/images/tech-instagram.png' },
-  { name: 'WordPress', img: '/images/tech-wordpress.png' },
-  { name: 'Shopify', img: '/images/tech-shopify.png' },
-  { name: 'Squarespace', img: '/images/tech-squarespace.png' },
-  { name: 'Webflow', img: '/images/tech-webflow.png' },
+  { name: 'Instagram', img: asset('images/tech-instagram.png') },
+  { name: 'WordPress', img: asset('images/tech-wordpress.png') },
+  { name: 'Shopify', img: asset('images/tech-shopify.png') },
+  { name: 'Squarespace', img: asset('images/tech-squarespace.png') },
+  { name: 'Webflow', img: asset('images/tech-webflow.png') },
 ];
 
 // =====================================
@@ -102,7 +89,7 @@ export const WEBSITE_SPLIT_HERO = {
   headingHighlightLine2: 'Business Grow',
   description:
     'We design modern, responsive, and conversion-focused websites that help businesses build credibility, attract more customers, and generate qualified leads.',
-  image: '/images/2149241375-1024x683.webp',
+  image: asset('images/2149241375-1024x683.webp'),
   alt: 'Professional Website That Helps Your Business Grow',
 };
 
@@ -228,7 +215,7 @@ export const CUSTOM_SOFTWARE_SPLIT_HERO = {
   headingHighlightLine2: 'Business',
   description:
     'We build tailored software solutions designed around your exact workflows, operations, and long-term business goals.',
-  image: '/images/2149241375-1024x683.webp',
+  image: asset('images/2149241375-1024x683.webp'),
   alt: 'Custom Designed Software For Your Business',
 };
 
@@ -368,7 +355,7 @@ export const WEB_APP_SPLIT_HERO = {
   headingHighlightLine2: 'Designed to Work the Way You Do',
   description:
     'We build responsive, secure, and scalable web applications that streamline operations, automate workflows, and deliver seamless digital experiences across browsers and devices.',
-  image: '/images/2149241375-1024x683.webp',
+  image: asset('images/2149241375-1024x683.webp'),
   alt: 'Custom Web Applications Designed to Work the Way You Do',
 };
 
@@ -508,43 +495,43 @@ export const STATS = [
 export const PROJECTS = [
   {
     name: 'Genesis Landscaping',
-    img: '/images/gensis.webp',
+    img: asset('images/gensis.webp'),
     text: 'Designed a modern landscaping website that highlights landscaping services, project portfolios, customer reviews, and easy quote requests to help homeowners and businesses connect with trusted local experts.',
     url: 'https://genesislandscapingnc.com/',
   },
   {
     name: 'Trusted Exteriors LLC',
-    img: '/images/trusted.webp',
+    img: asset('images/trusted.webp'),
     text: 'Built a clean, conversion-focused roofing website featuring service pages, project galleries, customer testimonials, and quote request forms to help generate more local enquiries.',
     url: 'https://trustedexteriorsllc.com/',
   },
   {
     name: 'Green Pastures Hardscapes',
-    img: '/images/green.webp',
+    img: asset('images/green.webp'),
     text: 'Custom landscaping and hardscape solutions, creating beautiful outdoor living spaces with patios, retaining walls, decks, and landscape design.',
     url: 'https://greenpastureshardscapes.com/',
   },
   {
     name: 'Smiths Elite Travel',
-    img: '/images/smith.webp',
+    img: asset('images/smith.webp'),
     text: 'Designed a modern landscaping website that highlights landscaping services, project portfolios, customer reviews, and easy quote requests to help homeowners and businesses connect with trusted local experts.',
     url: 'https://smithselitetravel.com/',
   },
   {
     name: 'Kollective 417',
-    img: '/images/k417.webp',
+    img: asset('images/k417.webp'),
     text: 'Designed a modern landscaping website that highlights landscaping services, project portfolios, customer reviews, and easy quote requests to help homeowners and businesses connect with trusted local experts.',
     url: 'https://kollective417.com/',
   },
   {
     name: 'Crown Medical Transportation',
-    img: '/images/crown.webp',
+    img: asset('images/crown.webp'),
     text: 'Designed a professional healthcare transportation website for Crown Medical Transportation, highlighting NEMT services, wheelchair-accessible transportation, medical courier services.',
     url: 'https://crownmedical-transportation.com/',
   },
   {
     name: 'Amazing Home Care Providers',
-    img: '/images/amazing.png',
+    img: asset('images/amazing.png'),
     text: 'Designed a professional healthcare transportation website for Crown Medical Transportation, highlighting NEMT services, wheelchair-accessible transportation, medical courier services.',
     url: 'http://amazinghomecareproviders.com/',
   },
@@ -700,10 +687,10 @@ export const INDUSTRIES = [
 // =====================================
 
 export const CLIENT_LOGOS = [
-  { name: 'Sweet Peek', img: '/images/client-sweet-peek.png' },
-  { name: 'Archies and Sons', img: '/images/client-archies.png' },
-  { name: 'GNP IRS Problem Solving Unit', img: '/images/client-gnp.png' },
-  { name: "Smith's Elite Travel", img: '/images/client-smiths-elite-travel.png' },
+  { name: 'Sweet Peek', img: asset('images/client-sweet-peek.png') },
+  { name: 'Archies and Sons', img: asset('images/client-archies.png') },
+  { name: 'GNP IRS Problem Solving Unit', img: asset('images/client-gnp.png') },
+  { name: "Smith's Elite Travel", img: asset('images/client-smiths-elite-travel.png') },
 ];
 
 // =====================================
@@ -726,26 +713,11 @@ export const FOOTER = {
   ],
 
   business: [
-    {
-      label: 'Third Party Platform Integration',
-      to: '/#business-solutions',
-    },
-    {
-      label: 'Website, App & Software Support',
-      to: '/#business-solutions',
-    },
-    {
-      label: 'Social Media Platforms Support',
-      to: '/#business-solutions',
-    },
-    {
-      label: 'Business & Marketing Strategy',
-      to: '/#business-solutions',
-    },
-    {
-      label: 'Advertising Solutions',
-      to: '/#business-solutions',
-    },
+    { label: 'Third Party Platform Integration', to: '/#business-solutions' },
+    { label: 'Website, App & Software Support', to: '/#business-solutions' },
+    { label: 'Social Media Platforms Support', to: '/#business-solutions' },
+    { label: 'Business & Marketing Strategy', to: '/#business-solutions' },
+    { label: 'Advertising Solutions', to: '/#business-solutions' },
   ],
 };
 
@@ -761,7 +733,7 @@ export const blogsData = [
     excerpt:
       "In today's digital-first business environment, your website is often the...",
     date: 'September 24, 2026',
-    image: '/images/singapore-marina-bay.webp',
+    image: asset('images/singapore-marina-bay.webp'),
     alt: 'Singapore Marina Bay skyline',
 
     sections: [
@@ -872,9 +844,7 @@ export const blogsData = [
       },
       {
         subHeading: 'What Makes a Good Business Website?',
-        paragraphs: [
-          'A successful business website typically includes:',
-        ],
+        paragraphs: ['A successful business website typically includes:'],
         bullets: [
           'Clean, modern layout',
           'Mobile-responsive design',
@@ -897,3 +867,9 @@ export const blogsData = [
     ],
   },
 ];
+
+// =====================================
+// BLOG COMPATIBILITY EXPORT
+// =====================================
+
+export const blogPosts = blogsData;
