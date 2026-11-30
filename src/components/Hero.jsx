@@ -1,4 +1,3 @@
-
 import { useQuote } from '../context/QuoteContext.jsx';
 
 export default function Hero() {
@@ -27,7 +26,7 @@ export default function Hero() {
 
         <div className="hero-art">
           <img
-            src="/images/lets-talk.webp"
+            src={`${import.meta.env.BASE_URL}images/lets-talk.webp`}
             alt="AISCOR team discussing a project with a client"
             width="1024"
             height="865"
