@@ -111,10 +111,10 @@ export default function Header() {
           aria-label="AISCOR home"
           onClick={closeMenu}
         >
-          <img
-            src="/logo/aiscor-logo.webp"
-            alt="AISCOR Software Development | Digital Marketing"
-          />
+<img
+  src={`${import.meta.env.BASE_URL}logo/aiscor-logo.webp`}
+  alt="AISCOR Software Development | Digital Marketing"
+/>
         </Link>
 
         {/* NAVIGATION */}
