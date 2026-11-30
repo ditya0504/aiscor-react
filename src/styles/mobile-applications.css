@@ -1,0 +1,898 @@
+/* =========================================================
+   MOBILE APPLICATIONS PAGE — AISCOR DESIGN SYSTEM
+   Web Applications Banner & Breadcrumb Style
+========================================================= */
+
+.mobile-apps-page {
+  --map-navy: var(--navy, #101d73);
+  --map-blue: var(--blue, #2f45a8);
+  --map-orange: var(--orange, #ff641f);
+  --map-orange-hover: var(--btn-orange, #ff6b00);
+  --map-ink: var(--text, #111111);
+  --map-muted: var(--muted, #444444);
+  --map-surface: var(--white, #ffffff);
+  --map-mist: #f8f9fc;
+  --map-border: #e4e8f2;
+
+  width: 100%;
+  overflow: hidden;
+  color: var(--map-ink);
+  background: var(--map-surface);
+  font-family: var(--font-body, 'Inter', system-ui, -apple-system, sans-serif);
+}
+
+.mobile-apps-page,
+.mobile-apps-page * {
+  box-sizing: border-box;
+}
+
+.mobile-apps-page .map-container {
+  width: min(1366px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.mobile-apps-page .map-section {
+  padding: 76px 0;
+}
+
+.mobile-apps-page .map-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: rgba(255, 100, 31, 0.12);
+  color: var(--map-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mobile-apps-page .map-section-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 44px;
+}
+
+.mobile-apps-page .map-heading {
+  margin: 0;
+  color: var(--map-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.mobile-apps-page .map-heading span {
+  color: var(--map-orange);
+}
+
+.mobile-apps-page .map-heading-left {
+  text-align: left;
+}
+
+/* Shared Buttons */
+.mobile-apps-page .map-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--map-orange-hover);
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-apps-page .map-btn-primary:hover {
+  background: #e65f00;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+}
+
+.mobile-apps-page .map-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px;
+  border-radius: 8px;
+  border: 1px solid #d9dfed;
+  background: #ffffff;
+  color: var(--map-navy);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.mobile-apps-page .map-btn-ghost:hover {
+  border-color: var(--map-orange);
+  color: var(--map-orange);
+}
+
+/* =========================================
+   HERO / INTRO BANNER (MATCHING WEB APPS)
+========================================= */
+
+.mobile-apps-page .map-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 440px;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 25%, rgba(255, 100, 31, 0.11), transparent 40%),
+    radial-gradient(circle at 88% 20%, rgba(47, 69, 168, 0.11), transparent 45%),
+    linear-gradient(180deg, #f4f8f7 0%, #eef3f8 100%);
+}
+
+.mobile-apps-page .map-hero::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  bottom: -28px;
+  width: 110%;
+  height: 52px;
+  pointer-events: none;
+  background: var(--map-surface);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+.mobile-apps-page .map-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 52px;
+  padding: 86px 0 104px;
+}
+
+.mobile-apps-page .map-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e7f2;
+  box-shadow: 0 2px 8px rgba(16, 29, 115, 0.04);
+  color: var(--map-orange-hover);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mobile-apps-page .map-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mobile-apps-page .map-breadcrumb a:hover {
+  color: var(--map-navy);
+}
+
+.mobile-apps-page .map-breadcrumb strong {
+  color: var(--map-navy);
+  font-weight: 700;
+}
+
+.mobile-apps-page .map-hero-copy h1 {
+  max-width: 1060px;
+  margin: 0 0 18px;
+  color: var(--map-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.mobile-apps-page .map-hero-copy h1 span {
+  color: var(--map-orange);
+}
+
+.mobile-apps-page .map-hero-copy p {
+  max-width: 680px;
+  margin: 0 0 28px;
+  color: var(--map-muted);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.mobile-apps-page .map-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.mobile-apps-page .map-hero-visual {
+  position: relative;
+}
+
+.mobile-apps-page .map-hero-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  height: 350px;
+  background: var(--map-navy);
+  box-shadow: 0 18px 38px rgba(16, 29, 115, 0.12);
+  border: 1px solid #e3e7f2;
+}
+
+.mobile-apps-page .map-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.mobile-apps-page .map-hero-frame:hover img {
+  transform: scale(1.03);
+}
+
+.mobile-apps-page .map-floating-badge {
+  position: absolute;
+  left: -16px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--map-navy);
+  color: #ffffff;
+  box-shadow: 0 14px 30px rgba(16, 29, 115, 0.24);
+}
+
+.mobile-apps-page .map-floating-badge svg {
+  color: var(--map-orange);
+  flex-shrink: 0;
+}
+
+.mobile-apps-page .map-floating-badge strong {
+  display: block;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+}
+
+.mobile-apps-page .map-floating-badge span {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* =========================================
+   WHAT CAN WE BUILD FOR YOU
+========================================= */
+
+.mobile-apps-page .map-build {
+  background: var(--map-mist);
+}
+
+.mobile-apps-page .map-build-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mobile-apps-page .map-build-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 26px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--map-border);
+  border-top: 3px solid var(--map-navy);
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(16, 29, 115, 0.04);
+  transition: transform 0.25s ease, border-top-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mobile-apps-page .map-build-card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--map-orange);
+  box-shadow: 0 16px 32px rgba(16, 29, 115, 0.1);
+}
+
+.mobile-apps-page .map-build-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.mobile-apps-page .map-build-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  background: rgba(16, 29, 115, 0.06);
+  color: var(--map-navy);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mobile-apps-page .map-build-card:hover .map-build-icon {
+  background: var(--map-orange);
+  color: #ffffff;
+}
+
+.mobile-apps-page .map-build-num {
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.mobile-apps-page .map-build-card h3 {
+  margin: 0 0 10px;
+  color: var(--map-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.mobile-apps-page .map-build-card h3 span {
+  color: var(--map-blue);
+}
+
+.mobile-apps-page .map-build-card p {
+  margin: 0;
+  color: var(--map-muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   WHY CHOOSE AISCOR
+========================================= */
+
+.mobile-apps-page .map-why {
+  background: #ffffff;
+}
+
+.mobile-apps-page .map-why-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 0.8fr;
+  align-items: center;
+  gap: 52px;
+}
+
+.mobile-apps-page .map-why-lead {
+  max-width: 720px;
+  margin: 16px 0 28px;
+  color: var(--map-muted);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.mobile-apps-page .map-why-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mobile-apps-page .map-why-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #dfe4f0;
+  background: #f7f9fd;
+  color: var(--map-navy);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.mobile-apps-page .map-why-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--map-orange);
+  background: #ffffff;
+}
+
+.mobile-apps-page .map-why-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--map-orange);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.mobile-apps-page .map-why-photo {
+  border-radius: 18px;
+  overflow: hidden;
+  height: 415px;
+  border: 1px solid #e3e7f2;
+  box-shadow: 0 16px 36px rgba(16, 29, 115, 0.1);
+}
+
+.mobile-apps-page .map-why-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   MOBILE APP VS MOBILE WEBSITE
+========================================= */
+
+.mobile-apps-page .map-compare {
+  background: var(--map-mist);
+}
+
+.mobile-apps-page .map-compare-switcher {
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--map-border);
+  margin: 0 auto 30px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mobile-apps-page .map-tab-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--map-muted);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mobile-apps-page .map-tab-btn.is-active {
+  background: var(--map-navy);
+  color: #ffffff;
+}
+
+.mobile-apps-page .map-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.mobile-apps-page .map-compare-card {
+  padding: 34px 32px;
+  border-radius: 16px;
+  border: 1px solid #e2e7f0;
+  border-top: 4px solid var(--map-navy);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(16, 29, 115, 0.05);
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-top-color 0.28s ease;
+}
+
+.mobile-apps-page .map-compare-card.is-highlighted {
+  border-top-color: var(--map-orange);
+  box-shadow: 0 18px 36px rgba(16, 29, 115, 0.1);
+}
+
+.mobile-apps-page .map-compare-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mobile-apps-page .map-compare-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 100, 31, 0.1);
+  color: var(--map-orange);
+}
+
+.mobile-apps-page .map-compare-card h3 {
+  margin: 0;
+  color: var(--map-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.mobile-apps-page .map-compare-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-apps-page .map-compare-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--map-muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.mobile-apps-page .map-compare-points svg {
+  color: var(--map-orange);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* =========================================
+   CTA BANNER
+========================================= */
+
+.mobile-apps-page .map-cta-banner {
+  padding: 76px 0;
+  background:
+    radial-gradient(circle at 88% 25%, rgba(255, 100, 31, 0.18), transparent 48%),
+    linear-gradient(135deg, #0b144f 0%, var(--map-navy) 60%, #1b2f9e 100%);
+  color: #ffffff;
+}
+
+.mobile-apps-page .map-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.mobile-apps-page .map-eyebrow {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--map-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.mobile-apps-page .map-cta-content h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.3rem, 5.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #ffffff;
+}
+
+.mobile-apps-page .map-cta-content h2 span {
+  color: var(--map-orange);
+}
+
+.mobile-apps-page .map-cta-content p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 580px;
+}
+
+/* =========================================
+   TICKER
+========================================= */
+
+.mobile-apps-page .map-ticker {
+  overflow: hidden;
+  padding: 14px 0;
+  background: var(--orange-dark, #e8581a);
+  color: #ffffff;
+}
+
+.mobile-apps-page .map-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: mapTickerScroll 32s linear infinite;
+}
+
+.mobile-apps-page .map-ticker:hover .map-ticker-track {
+  animation-play-state: paused;
+}
+
+.mobile-apps-page .map-ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mobile-apps-page .map-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mobile-apps-page .map-ticker-dot {
+  font-style: normal;
+}
+
+@keyframes mapTickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   FEATURES & BENEFITS
+========================================= */
+
+.mobile-apps-page .map-fb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.mobile-apps-page .map-fb-card {
+  border-radius: 16px;
+  padding: 34px 32px;
+}
+
+.mobile-apps-page .map-fb-light {
+  background: #f6f8fc;
+  border: 1px solid #e3e8f2;
+}
+
+.mobile-apps-page .map-fb-navy {
+  background: linear-gradient(155deg, #122182 0%, var(--map-navy) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 34px rgba(16, 29, 115, 0.16);
+}
+
+.mobile-apps-page .map-fb-card h2 {
+  margin: 0 0 24px;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mobile-apps-page .map-fb-light h2 {
+  color: var(--map-ink);
+}
+
+.mobile-apps-page .map-fb-navy h2 {
+  color: #ffffff;
+}
+
+.mobile-apps-page .map-fb-card h2 span {
+  color: var(--map-orange);
+}
+
+.mobile-apps-page .map-fb-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mobile-apps-page .map-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #e3e7f0;
+  font-size: 0.95rem;
+  color: var(--map-ink);
+}
+
+.mobile-apps-page .map-chip svg {
+  color: var(--map-orange);
+  flex-shrink: 0;
+}
+
+.mobile-apps-page .map-benefit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.mobile-apps-page .map-benefit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 1.05rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.mobile-apps-page .map-benefit-list svg {
+  color: var(--map-orange);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* =========================================
+   TESTIMONIALS & READY TO GROW
+========================================= */
+
+.mobile-apps-page .map-testimonials {
+  padding: 68px 0;
+  background: var(--cream, #f9f5f1);
+}
+
+.mobile-apps-page .map-grow {
+  background: #ffffff;
+}
+
+.mobile-apps-page .map-grow-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.mobile-apps-page .map-grow-copy h2 {
+  margin: 6px 0 18px;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--map-ink);
+}
+
+.mobile-apps-page .map-grow-copy h2 span {
+  color: var(--map-orange);
+}
+
+.mobile-apps-page .map-grow-copy p {
+  margin: 0;
+  max-width: 460px;
+  color: var(--map-muted);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.mobile-apps-page .map-grow-box {
+  padding: 36px 40px 40px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, var(--map-blue) 0%, var(--map-navy) 100%);
+  box-shadow: 0 22px 44px rgba(16, 29, 115, 0.24);
+}
+
+.mobile-apps-page .map-grow-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mobile-apps-page .map-grow-item small {
+  color: var(--map-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mobile-apps-page .map-grow-item a {
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.mobile-apps-page .map-grow-item a:hover {
+  color: #ffd7c2;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+  .mobile-apps-page .map-hero-grid,
+  .mobile-apps-page .map-why-grid,
+  .mobile-apps-page .map-fb-grid,
+  .mobile-apps-page .map-grow-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .mobile-apps-page .map-hero-grid {
+    padding: 76px 0 92px;
+  }
+
+  .mobile-apps-page .map-build-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-apps-page .map-floating-badge {
+    left: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mobile-apps-page .map-container {
+    width: calc(100% - 32px);
+  }
+
+  .mobile-apps-page .map-section {
+    padding: 50px 0;
+  }
+
+  .mobile-apps-page .map-hero-grid {
+    padding: 68px 0 82px;
+  }
+
+  .mobile-apps-page .map-build-grid,
+  .mobile-apps-page .map-compare-grid,
+  .mobile-apps-page .map-why-list,
+  .mobile-apps-page .map-fb-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-apps-page .map-compare-switcher {
+    width: 100%;
+    left: 0;
+    transform: none;
+  }
+
+  .mobile-apps-page .map-tab-btn {
+    flex: 1;
+  }
+
+  .mobile-apps-page .map-fb-card,
+  .mobile-apps-page .map-grow-box {
+    padding: 24px 20px;
+  }
+}

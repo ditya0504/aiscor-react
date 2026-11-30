@@ -1,0 +1,444 @@
+/* =========================================================
+   AISCOR CONTACT PAGE STYLESHEET (contact.css)
+   Palette: Navy (#101d73) · Royal Blue (#1e3a8a) · Orange (#ff641f)
+========================================================= */
+
+.aiscor-contact-page {
+  --ct-navy: #101d73;
+  --ct-blue: #1e3a8a;
+  --ct-orange: #ff641f;
+  --ct-orange-hover: #e65514;
+  --ct-ink: #0f172a;
+  --ct-muted: #475569;
+  --ct-surface: #ffffff;
+  --ct-bg-soft: #f8f9fc;
+  --ct-border: #e2e8f0;
+
+  width: 100%;
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 38%, #f8f9fc 100%);
+  color: var(--ct-ink);
+  font-family: var(--font-body, 'Inter', system-ui, -apple-system, sans-serif);
+}
+
+.aiscor-contact-page,
+.aiscor-contact-page * {
+  box-sizing: border-box;
+}
+
+.aiscor-contact-page .ct-container {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   PILL BREADCRUMB (Same As All Pages)
+========================================= */
+
+.aiscor-contact-page .ct-breadcrumb-wrap {
+  padding-top: 22px;
+}
+
+.aiscor-contact-page .ct-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid #d5dce8;
+  box-shadow: 0 2px 10px rgba(16, 29, 115, 0.05);
+  font-family: var(--font-heading, var(--font-head, 'Plus Jakarta Sans', 'Inter', sans-serif));
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ct-orange);
+}
+
+.aiscor-contact-page .ct-breadcrumb a,
+.aiscor-contact-page .ct-breadcrumb__link {
+  color: var(--ct-orange);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.aiscor-contact-page .ct-breadcrumb a:hover,
+.aiscor-contact-page .ct-breadcrumb__link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+.aiscor-contact-page .ct-breadcrumb__sep,
+.aiscor-contact-page .ct-breadcrumb span:not(.ct-breadcrumb__current) {
+  color: var(--ct-orange);
+  font-weight: 700;
+}
+
+.aiscor-contact-page .ct-breadcrumb__current,
+.aiscor-contact-page .ct-breadcrumb strong {
+  color: var(--ct-navy);
+  font-weight: 700;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.aiscor-contact-page .ct-hero {
+  padding: 40px 0 36px;
+  text-align: center;
+}
+
+.aiscor-contact-page .ct-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--ct-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aiscor-contact-page .ct-hero h1 {
+  margin: 0;
+  color: var(--ct-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.4rem, 4.5vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.aiscor-contact-page .ct-hero h1 span {
+  color: var(--ct-orange);
+}
+
+.aiscor-contact-page .ct-hero p {
+  max-width: 580px;
+  margin: 12px auto 0;
+  color: var(--ct-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   MAIN SPLIT GRID
+========================================= */
+
+.aiscor-contact-page .ct-main {
+  padding: 20px 0 84px;
+}
+
+.aiscor-contact-page .ct-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.28fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* LEFT COLUMN */
+.aiscor-contact-page .ct-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.aiscor-contact-page .ct-contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aiscor-contact-page .ct-info-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1b2f9e 0%, var(--ct-navy) 100%);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 12px 26px rgba(16, 29, 115, 0.16);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.aiscor-contact-page .ct-info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(16, 29, 115, 0.24);
+}
+
+.aiscor-contact-page .ct-info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ct-orange);
+  flex-shrink: 0;
+}
+
+.aiscor-contact-page .ct-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aiscor-contact-page .ct-info-text small {
+  color: #ff9c6e;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.aiscor-contact-page .ct-info-text strong {
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+.aiscor-contact-page .ct-visual-box {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--ct-border);
+  background: #ffffff;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+  aspect-ratio: 16 / 11;
+}
+
+.aiscor-contact-page .ct-visual-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aiscor-contact-page .ct-visual-badge {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ct-orange);
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 8px 18px rgba(255, 100, 31, 0.35);
+}
+
+.aiscor-contact-page .ct-trust-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--ct-border);
+}
+
+.aiscor-contact-page .ct-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ct-muted);
+  font-size: 0.88rem;
+}
+
+.aiscor-contact-page .ct-trust-item svg {
+  color: var(--ct-orange);
+  flex-shrink: 0;
+}
+
+/* RIGHT COLUMN: FORM CARD */
+.aiscor-contact-page .ct-form-card {
+  background: #ffffff;
+  border: 1px solid var(--ct-border);
+  border-top: 4px solid var(--ct-navy);
+  border-radius: 18px;
+  padding: 36px 38px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.06);
+}
+
+.aiscor-contact-page .ct-form-head {
+  margin-bottom: 24px;
+}
+
+.aiscor-contact-page .ct-form-head h2 {
+  margin: 0;
+  color: var(--ct-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.aiscor-contact-page .ct-form-head h2 span {
+  color: var(--ct-orange);
+}
+
+.aiscor-contact-page .ct-form-head p {
+  margin: 6px 0 0;
+  color: var(--ct-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.aiscor-contact-page .ct-alert-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.aiscor-contact-page .ct-alert-success svg {
+  flex-shrink: 0;
+}
+
+.aiscor-contact-page .ct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.aiscor-contact-page .ct-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.aiscor-contact-page .ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.aiscor-contact-page .ct-field > span {
+  color: var(--ct-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.aiscor-contact-page .ct-field > span em {
+  color: var(--ct-orange);
+  font-style: normal;
+}
+
+.aiscor-contact-page .ct-field input,
+.aiscor-contact-page .ct-field select,
+.aiscor-contact-page .ct-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--ct-ink);
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aiscor-contact-page .ct-field textarea {
+  resize: vertical;
+  min-height: 128px;
+}
+
+.aiscor-contact-page .ct-field input:focus,
+.aiscor-contact-page .ct-field select:focus,
+.aiscor-contact-page .ct-field textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--ct-orange);
+  box-shadow: 0 0 0 3px rgba(255, 100, 31, 0.14);
+}
+
+.aiscor-contact-page .ct-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff7433 0%, var(--ct-orange) 100%);
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(255, 100, 31, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.aiscor-contact-page .ct-submit-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow: 0 14px 28px rgba(255, 100, 31, 0.36);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+========================================= */
+
+@media (max-width: 1024px) {
+  .aiscor-contact-page .ct-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .aiscor-contact-page .ct-visual-box {
+    max-height: 320px;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .aiscor-contact-page .ct-container {
+    width: calc(100% - 32px);
+  }
+
+  .aiscor-contact-page .ct-breadcrumb-wrap {
+    padding-top: 16px;
+  }
+
+  .aiscor-contact-page .ct-breadcrumb {
+    padding: 7px 15px;
+    font-size: 14px;
+    gap: 7px;
+  }
+
+  .aiscor-contact-page .ct-hero {
+    padding: 32px 0 24px;
+  }
+
+  .aiscor-contact-page .ct-main {
+    padding: 12px 0 60px;
+  }
+
+  .aiscor-contact-page .ct-row-2 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .aiscor-contact-page .ct-form-card {
+    padding: 24px 20px;
+    border-radius: 14px;
+  }
+}

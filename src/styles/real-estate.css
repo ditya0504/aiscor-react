@@ -1,0 +1,910 @@
+/* =========================================================
+   REAL ESTATE PAGE — AISCOR ARCHITECTURAL THEME
+   Palette: Navy (#101d73) · Blue (#2f45a8) · Orange (#ff641f)
+========================================================= */
+
+.real-estate-page {
+  --re-navy: var(--navy, #101d73);
+  --re-blue: var(--blue, #2f45a8);
+  --re-orange: var(--orange, #ff641f);
+  --re-orange-btn: var(--btn-orange, #ff6b00);
+  --re-ink: var(--text, #111111);
+  --re-muted: var(--muted, #444444);
+  --re-surface: var(--white, #ffffff);
+  --re-mist: #f8f9fc;
+  --re-border: #e4e8f2;
+
+  width: 100%;
+  overflow-x: clip;
+  color: var(--re-ink);
+  background: var(--re-surface);
+  font-family: var(--font-body, 'Inter', system-ui, -apple-system, sans-serif);
+}
+
+.real-estate-page,
+.real-estate-page * {
+  box-sizing: border-box;
+}
+
+.real-estate-page .re-container {
+  width: min(1366px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.real-estate-page .re-section {
+  padding: 76px 0;
+}
+
+.real-estate-page .re-eyebrow-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: rgba(255, 100, 31, 0.11);
+  color: var(--re-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.real-estate-page .re-section-head {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 44px;
+}
+
+.real-estate-page .re-heading {
+  margin: 0;
+  color: var(--re-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.real-estate-page .re-heading span {
+  color: var(--re-orange);
+}
+
+.real-estate-page .re-heading-left {
+  text-align: left;
+}
+
+.real-estate-page .re-btn-orange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--re-orange-btn);
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.real-estate-page .re-btn-orange:hover {
+  background: #e65f00;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+}
+
+/* =========================================
+   HERO BANNER + FORM
+========================================= */
+
+.real-estate-page .re-hero {
+  position: relative;
+  padding: 86px 0 102px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 25%, rgba(255, 100, 31, 0.11), transparent 40%),
+    radial-gradient(circle at 88% 20%, rgba(47, 69, 168, 0.12), transparent 45%),
+    linear-gradient(180deg, #f4f8f7 0%, #eef3f8 100%);
+}
+
+.real-estate-page .re-hero::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  bottom: -28px;
+  width: 110%;
+  height: 52px;
+  pointer-events: none;
+  background: var(--re-surface);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+.real-estate-page .re-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  align-items: center;
+  gap: 44px;
+}
+
+.real-estate-page .re-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e7f2;
+  box-shadow: 0 2px 8px rgba(16, 29, 115, 0.04);
+  color: var(--re-orange-btn);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.real-estate-page .re-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.real-estate-page .re-breadcrumb a:hover {
+  color: var(--re-navy);
+}
+
+.real-estate-page .re-breadcrumb strong {
+  color: var(--re-navy);
+  font-weight: 700;
+}
+
+.real-estate-page .re-kicker {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--re-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.real-estate-page .re-hero-copy h1 {
+  margin: 0 0 18px;
+  color: var(--re-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.35rem, 4.8vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.real-estate-page .re-hero-copy h1 span {
+  color: var(--re-orange);
+}
+
+.real-estate-page .re-hero-copy p {
+  max-width: 620px;
+  margin: 0 0 24px;
+  color: var(--re-muted);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.real-estate-page .re-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.real-estate-page .re-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #dce2ef;
+  color: var(--re-navy);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.real-estate-page .re-pill-tag svg {
+  color: var(--re-orange);
+}
+
+.real-estate-page .re-hero-form-card {
+  background: #ffffff;
+  border: 1px solid #dfe5f2;
+  border-top: 4px solid var(--re-navy);
+  border-radius: 18px;
+  padding: 28px 26px;
+  box-shadow: 0 18px 40px rgba(16, 29, 115, 0.1);
+}
+
+.real-estate-page .re-hero-form-card h2 {
+  margin: 0 0 6px;
+  color: var(--re-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.real-estate-page .re-form-sub {
+  margin: 0 0 18px;
+  color: var(--re-muted);
+  font-size: 0.92rem;
+}
+
+.real-estate-page .re-form-alert {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.real-estate-page .re-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.real-estate-page .re-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.real-estate-page .re-field span {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--re-navy);
+}
+
+.real-estate-page .re-field input,
+.real-estate-page .re-field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid #cfd7e8;
+  background: #f9fbff;
+  color: var(--re-ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.real-estate-page .re-field input:focus,
+.real-estate-page .re-field textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--re-orange);
+  box-shadow: 0 0 0 3px rgba(255, 100, 31, 0.14);
+}
+
+.real-estate-page .re-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: var(--re-navy);
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.real-estate-page .re-submit-btn:hover {
+  background: var(--re-orange-btn);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   WHAT CAN WE BUILD FOR YOU
+========================================= */
+
+.real-estate-page .re-build {
+  background: var(--re-mist);
+}
+
+.real-estate-page .re-build-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.real-estate-page .re-build-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 215px;
+  padding: 24px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--re-border);
+  border-top: 3px solid var(--re-navy);
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(16, 29, 115, 0.04);
+  transition: transform 0.25s ease, border-top-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.real-estate-page .re-build-card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--re-orange);
+  box-shadow: 0 16px 32px rgba(16, 29, 115, 0.1);
+}
+
+.real-estate-page .re-build-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.real-estate-page .re-build-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: rgba(16, 29, 115, 0.06);
+  color: var(--re-navy);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.real-estate-page .re-build-card:hover .re-build-icon {
+  background: var(--re-orange);
+  color: #ffffff;
+}
+
+.real-estate-page .re-build-num {
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.real-estate-page .re-build-card h3 {
+  margin: 0 0 10px;
+  color: var(--re-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.real-estate-page .re-build-card h3 span {
+  color: var(--re-blue);
+}
+
+.real-estate-page .re-build-card p {
+  margin: 0;
+  color: var(--re-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   WHY CHOOSE AISCOR
+========================================= */
+
+.real-estate-page .re-why {
+  background: #ffffff;
+}
+
+.real-estate-page .re-why-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  align-items: center;
+  gap: 52px;
+}
+
+.real-estate-page .re-why-lead {
+  max-width: 700px;
+  margin: 16px 0 26px;
+  color: var(--re-muted);
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.real-estate-page .re-why-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.real-estate-page .re-why-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #dfe4f0;
+  background: #f7f9fd;
+  color: var(--re-navy);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.real-estate-page .re-why-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--re-orange);
+  background: #ffffff;
+}
+
+.real-estate-page .re-why-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--re-orange);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.real-estate-page .re-why-frame {
+  height: 410px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e3e7f2;
+  box-shadow: 0 16px 36px rgba(16, 29, 115, 0.1);
+}
+
+.real-estate-page .re-why-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================
+   PROCESS OF REAL ESTATE WEBSITE DESIGN
+========================================= */
+
+.real-estate-page .re-process {
+  background: var(--re-mist);
+  border-top: 1px solid var(--re-border);
+  border-bottom: 1px solid var(--re-border);
+}
+
+.real-estate-page .re-process-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+  gap: 48px;
+}
+
+.real-estate-page .re-process-intro {
+  position: sticky;
+  top: 96px;
+}
+
+.real-estate-page .re-process-intro p {
+  margin: 16px 0 0;
+  color: var(--re-muted);
+  font-size: 1.04rem;
+  line-height: 1.72;
+  max-width: 420px;
+}
+
+.real-estate-page .re-process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.real-estate-page .re-step-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--re-border);
+  border-left: 4px solid var(--re-navy);
+  overflow: hidden;
+  transition: transform 0.22s ease, border-left-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.real-estate-page .re-step-card:hover {
+  transform: translateX(4px);
+  border-left-color: var(--re-orange);
+  box-shadow: 0 12px 26px rgba(16, 29, 115, 0.08);
+}
+
+.real-estate-page .re-step-badge {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 100, 31, 0.12);
+  color: var(--re-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.real-estate-page .re-step-body {
+  position: relative;
+  z-index: 1;
+}
+
+.real-estate-page .re-step-body h3 {
+  margin: 0 0 4px;
+  color: var(--re-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.real-estate-page .re-step-body p {
+  margin: 0;
+  color: var(--re-muted);
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+
+.real-estate-page .re-step-ghost {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(16, 29, 115, 0.05);
+  pointer-events: none;
+}
+
+/* =========================================
+   CTA BANNER & TICKER
+========================================= */
+
+.real-estate-page .re-cta-banner {
+  padding: 76px 0;
+  background:
+    radial-gradient(circle at 88% 25%, rgba(255, 100, 31, 0.18), transparent 48%),
+    linear-gradient(135deg, #0b144f 0%, var(--re-navy) 60%, #1b2f9e 100%);
+  color: #ffffff;
+}
+
+.real-estate-page .re-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.real-estate-page .re-cta-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--re-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.real-estate-page .re-cta-banner h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.3rem, 5.2vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.real-estate-page .re-cta-banner h2 span {
+  color: var(--re-orange);
+}
+
+.real-estate-page .re-cta-banner p {
+  max-width: 580px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.real-estate-page .re-ticker {
+  width: 100%;
+  overflow: hidden;
+  padding: 14px 0;
+  background: var(--orange-dark, #e8581a);
+  color: #ffffff;
+}
+
+.real-estate-page .re-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: reTickerScroll 32s linear infinite;
+}
+
+.real-estate-page .re-ticker:hover .re-ticker-track {
+  animation-play-state: paused;
+}
+
+.real-estate-page .re-ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.real-estate-page .re-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.real-estate-page .re-ticker-sep {
+  font-style: normal;
+}
+
+@keyframes reTickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   INCLUDED & BENEFITS
+========================================= */
+
+.real-estate-page .re-fb-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.real-estate-page .re-fb-box {
+  border-radius: 16px;
+  padding: 34px 32px;
+}
+
+.real-estate-page .re-fb-light {
+  background: #f6f8fc;
+  border: 1px solid #e3e8f2;
+}
+
+.real-estate-page .re-fb-navy {
+  background: linear-gradient(155deg, #122182 0%, var(--re-navy) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 34px rgba(16, 29, 115, 0.16);
+  color: #ffffff;
+}
+
+.real-estate-page .re-fb-box h2 {
+  margin: 0 0 24px;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.real-estate-page .re-fb-light h2 {
+  color: var(--re-ink);
+}
+
+.real-estate-page .re-fb-navy h2 {
+  color: #ffffff;
+}
+
+.real-estate-page .re-fb-box h2 span {
+  color: var(--re-orange);
+}
+
+.real-estate-page .re-fb-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.real-estate-page .re-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #e3e7f0;
+  color: var(--re-ink);
+  font-size: 0.92rem;
+}
+
+.real-estate-page .re-chip svg {
+  color: var(--re-orange);
+  flex-shrink: 0;
+}
+
+.real-estate-page .re-benefit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.real-estate-page .re-benefit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.03rem;
+  line-height: 1.55;
+}
+
+.real-estate-page .re-benefit-list svg {
+  color: var(--re-orange);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* =========================================
+   TESTIMONIALS & READY TO GROW
+========================================= */
+
+.real-estate-page .re-testimonials {
+  padding: 68px 0;
+  background: var(--cream, #f9f5f1);
+}
+
+.real-estate-page .re-grow {
+  background: #ffffff;
+}
+
+.real-estate-page .re-grow-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.real-estate-page .re-grow-copy h2 {
+  margin: 6px 0 18px;
+  color: var(--re-ink);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.real-estate-page .re-grow-copy h2 span {
+  color: var(--re-orange);
+}
+
+.real-estate-page .re-grow-copy p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--re-muted);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.real-estate-page .re-grow-card {
+  padding: 36px 40px 40px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, var(--re-blue) 0%, var(--re-navy) 100%);
+  box-shadow: 0 22px 44px rgba(16, 29, 115, 0.24);
+}
+
+.real-estate-page .re-grow-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.real-estate-page .re-grow-row small {
+  color: var(--re-orange);
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.real-estate-page .re-grow-row a {
+  color: #ffffff;
+  font-family: var(--font-head, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.real-estate-page .re-grow-row a:hover {
+  color: #ffd7c2;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1024px) {
+  .real-estate-page .re-hero-grid,
+  .real-estate-page .re-why-grid,
+  .real-estate-page .re-process-grid,
+  .real-estate-page .re-fb-grid,
+  .real-estate-page .re-grow-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .real-estate-page .re-process-intro {
+    position: static;
+  }
+
+  .real-estate-page .re-build-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .real-estate-page .re-container {
+    width: calc(100% - 32px);
+  }
+
+  .real-estate-page .re-section {
+    padding: 50px 0;
+  }
+
+  .real-estate-page .re-hero {
+    padding: 68px 0 82px;
+  }
+
+  .real-estate-page .re-build-grid,
+  .real-estate-page .re-why-list,
+  .real-estate-page .re-fb-chips {
+    grid-template-columns: 1fr;
+  }
+
+  .real-estate-page .re-hero-form-card,
+  .real-estate-page .re-fb-box,
+  .real-estate-page .re-grow-card {
+    padding: 24px 20px;
+  }
+}

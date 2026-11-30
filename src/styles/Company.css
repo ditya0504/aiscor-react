@@ -1,0 +1,887 @@
+/* =====================================
+   COMPANY PAGE - AISCOR DESIGN
+   Aligned with Web Applications System
+===================================== */
+
+.company-page {
+  width: 100%;
+  overflow-x: clip;
+  color: var(--text, #111111);
+  background: var(--white, #ffffff);
+  font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+}
+
+.company-page,
+.company-page * {
+  box-sizing: border-box;
+}
+
+.company-container {
+  width: min(1366px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =====================================
+   COMPANY INTRO BANNER
+===================================== */
+
+.company-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 440px;
+  padding: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 25%, rgba(255, 100, 31, 0.11), transparent 40%),
+    radial-gradient(circle at 88% 20%, rgba(47, 69, 168, 0.11), transparent 45%),
+    linear-gradient(180deg, #f4f8f7 0%, #eef3f8 100%);
+}
+
+.company-intro::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  bottom: -28px;
+  width: 110%;
+  height: 52px;
+  pointer-events: none;
+  background: var(--white, #ffffff);
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+
+.company-intro .company-container {
+  position: relative;
+  z-index: 2;
+  width: min(1366px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 92px 0 108px;
+}
+
+.company-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e7f2;
+  box-shadow: 0 2px 8px rgba(16, 29, 115, 0.04);
+  color: var(--btn-orange, #ff6b00);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.company-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.company-breadcrumb a:hover {
+  color: var(--navy, #101d73);
+}
+
+
+
+
+
+
+.company-breadcrumb strong,
+.company-breadcrumb .active,
+.company-breadcrumb [aria-current='page'] {
+  color: var(--navy, #101d73);
+  font-weight: 700;
+}
+
+.company-intro h1 {
+  max-width: 1060px;
+  margin: 0 0 18px;
+  color: var(--text, #111111);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+.company-intro h1 span {
+  color: var(--orange, #ff641f);
+}
+
+.company-intro p {
+  max-width: 780px;
+  margin: 0;
+  color: var(--muted, #444444);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* =====================================
+   SERVICES
+===================================== */
+
+.company-services {
+  padding: 48px 0 64px;
+  background: var(--white, #ffffff);
+}
+
+.company-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.company-service-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  padding: 26px 22px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e4e8f2;
+  border-top: 3px solid var(--navy, #101d73);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(16, 29, 115, 0.04);
+  transition: transform 0.25s ease, border-top-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.company-service-card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--orange, #ff641f);
+  box-shadow: 0 16px 32px rgba(16, 29, 115, 0.1);
+}
+
+.company-service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 11px;
+  background: rgba(16, 29, 115, 0.06);
+  color: var(--navy, #101d73);
+  font-size: 24px;
+  line-height: 1;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.company-service-card:hover .company-service-icon {
+  background: var(--orange, #ff641f);
+  color: #ffffff;
+}
+
+.company-service-card h3 {
+  margin: 0 0 10px;
+  color: var(--text, #111111);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.company-service-card:hover h3 {
+  color: var(--orange, #ff641f);
+}
+
+.company-service-card p {
+  margin: 0;
+  color: var(--muted, #444444);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+/* =====================================
+   WHO AISCOR BUILDS FOR
+===================================== */
+
+.company-audience {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  background:
+    linear-gradient(rgba(16, 29, 115, 0.35), rgba(16, 29, 115, 0.35)),
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85")
+    center / cover no-repeat;
+}
+
+.company-audience-panel {
+  width: min(1080px, 100%);
+  padding: 44px 52px;
+  color: #ffffff;
+  text-align: center;
+  background: linear-gradient(155deg, #122182 0%, var(--navy, #101d73) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(16, 29, 115, 0.24);
+}
+
+.company-audience-panel h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.company-audience-panel h2 span {
+  color: var(--orange, #ff641f);
+}
+
+.company-audience-panel p {
+  max-width: 920px;
+  margin: 0 auto 18px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.company-audience-panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* =====================================
+   BUSINESS SOLUTIONS FOR YOUR BUSINESS
+   Desktop: 3 Cards | Orange Hover
+===================================== */
+
+.company-solutions {
+  --sol-gap: 20px;
+  --sol-cols: 3;
+
+  width: 100%;
+  padding: 76px 0;
+  background: #f8f9fc;
+  overflow: hidden;
+}
+
+.company-solutions .company-container {
+  width: min(1366px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.company-solutions h2 {
+  margin: 0 0 36px;
+  text-align: center;
+  color: var(--text, #111111);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.company-solutions h2 span {
+  color: var(--orange, #ff641f);
+}
+
+.company-solutions-slider {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.company-solutions-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.company-solution-track {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sol-gap);
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.company-solutions .company-solution-card {
+  --card-w: calc(
+    (min(1366px, calc(100% - 48px)) - (var(--sol-gap) * (var(--sol-cols) - 1))) /
+      var(--sol-cols)
+  );
+  flex: 0 0 var(--card-w);
+  width: var(--card-w);
+  min-width: var(--card-w);
+  max-width: var(--card-w);
+  min-height: 250px;
+  padding: 26px 24px;
+  background: #ffffff;
+  border: 1px solid #e4e8f2;
+  border-top: 3px solid var(--navy, #101d73);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(16, 29, 115, 0.04);
+  scroll-snap-align: start;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    border-top-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.company-solutions .company-solution-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 100, 31, 0.55);
+  border-top-color: var(--orange, #ff641f);
+  background: #fff9f6;
+  box-shadow: 0 16px 32px rgba(255, 100, 31, 0.14);
+}
+
+.company-solutions .company-solution-card h3 {
+  margin: 0 0 12px;
+  color: var(--text, #111111);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 1.18rem;
+  line-height: 1.35;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.company-solutions .company-solution-card:hover h3 {
+  color: var(--orange, #ff641f);
+}
+
+.company-solutions .company-solution-card p {
+  margin: 0;
+  color: var(--muted, #444444);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.company-solution-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.company-solution-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.company-solution-dots button.active {
+  width: 25px;
+  border-radius: 20px;
+  background: var(--orange, #ff641f);
+}
+
+/* =====================================
+   TESTIMONIALS
+===================================== */
+
+.company-testimonials {
+  padding: 68px 0;
+  background: var(--cream, #f9f5f1);
+}
+
+.company-testimonial-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.company-testimonial-heading > span {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 100, 31, 0.1);
+  color: var(--orange, #ff641f);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.company-testimonial-heading h2 {
+  margin: 10px 0 0;
+  color: var(--text, #111111);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.company-testimonial-heading h2 span {
+  color: var(--orange, #ff641f);
+}
+
+.company-review-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.company-review-card {
+  min-height: 190px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e4e8f2;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(16, 29, 115, 0.04);
+}
+
+.company-review-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-review-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  color: #ffffff;
+  background: var(--navy, #101d73);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.company-review-user h4 {
+  margin: 0;
+  color: var(--text, #111111);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.company-review-user small {
+  color: var(--muted, #444444);
+  font-size: 0.78rem;
+}
+
+.company-google {
+  margin-left: auto;
+  color: #4285f4;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.company-stars {
+  margin: 12px 0 8px;
+  color: #f5b400;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.company-review-card p {
+  margin: 0 0 10px;
+  color: var(--muted, #444444);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.company-read-more {
+  color: var(--muted, #444444);
+  font-size: 0.78rem;
+}
+
+/* =====================================
+   BLUE CTA BANNER
+===================================== */
+
+.company-website-cta {
+  position: relative;
+  padding: 76px 0;
+  color: var(--white, #ffffff);
+  background:
+    radial-gradient(circle at 88% 25%, rgba(255, 100, 31, 0.18), transparent 48%),
+    linear-gradient(135deg, #0b144f 0%, var(--navy, #101d73) 60%, #1b2f9e 100%);
+}
+
+.company-website-cta > .company-container > span {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--orange, #ff641f);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.company-website-cta h2 {
+  margin: 0 0 18px;
+  color: var(--white, #ffffff);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: clamp(2.4rem, 5.4vw, 4rem);
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.company-website-cta h2 strong,
+.company-website-cta h2 span {
+  color: var(--orange, #ff641f);
+}
+
+.company-website-cta p {
+  max-width: 600px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+/* =====================================
+   ORANGE SERVICE STRIP / TICKER
+===================================== */
+
+.company-orange-strip {
+  width: 100%;
+  background: var(--orange-dark, #e8581a);
+  overflow: hidden;
+  padding: 14px 0;
+  white-space: nowrap;
+  color: var(--white, #ffffff);
+}
+
+.company-orange-track {
+  display: flex;
+  width: max-content;
+  animation: company-marquee 32s linear infinite;
+}
+
+.company-orange-content {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  white-space: nowrap;
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.company-orange-content span,
+.company-orange-content b {
+  color: var(--white, #ffffff);
+  font-weight: 700;
+}
+
+.company-orange-strip:hover .company-orange-track {
+  animation-play-state: paused;
+}
+
+@keyframes company-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =====================================
+   READY TO GROW
+===================================== */
+
+.company-grow {
+  padding: 76px 0;
+  background: var(--white, #ffffff);
+}
+
+.company-grow-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.company-grow-copy h2 {
+  margin: 0 0 18px;
+  color: var(--text, #111111);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: clamp(2.6rem, 6.5vw, 4.5rem);
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.company-grow-copy h2 span {
+  color: var(--orange, #ff641f);
+}
+
+.company-grow-copy p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--muted, #444444);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.company-contact-card {
+  width: 100%;
+  padding: 36px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--white, #ffffff);
+  background: linear-gradient(160deg, var(--blue, #2f45a8) 0%, var(--navy, #101d73) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 22px 44px rgba(16, 29, 115, 0.24);
+}
+
+.company-contact-card span {
+  margin-bottom: 6px;
+  color: var(--orange, #ff641f);
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.company-contact-card a:not(.company-quote-button) {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--white, #ffffff);
+  text-decoration: none;
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.company-contact-card a:not(.company-quote-button):hover {
+  color: #ffd7c2;
+}
+
+.company-quote-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 13px 28px;
+  color: var(--white, #ffffff);
+  background: var(--btn-orange, #ff6b00);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: var(--font-head, 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.company-quote-button:hover {
+  background: #e65f00;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 107, 0, 0.36);
+}
+
+/* =====================================
+   TABLET RESPONSIVE (2 CARDS)
+===================================== */
+
+@media (max-width: 992px) {
+  .company-intro {
+    min-height: 390px;
+  }
+
+  .company-intro .company-container {
+    padding: 84px 0 98px;
+  }
+
+  .company-service-grid,
+  .company-review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company-solutions {
+    --sol-cols: 2;
+  }
+
+  .company-solutions .company-solution-card {
+    --card-w: calc(
+      (100% - (var(--sol-gap) * (var(--sol-cols) - 1))) /
+        var(--sol-cols)
+    );
+  }
+
+  .company-audience-panel {
+    padding: 35px 30px;
+  }
+
+  .company-grow-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE (1 CARD)
+===================================== */
+
+@media (max-width: 640px) {
+  .company-container {
+    width: calc(100% - 32px);
+  }
+
+  .company-intro {
+    min-height: 350px;
+  }
+
+  .company-intro .company-container {
+    width: calc(100% - 32px);
+    padding: 78px 0 88px;
+  }
+
+  .company-breadcrumb {
+    gap: 7px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  .company-intro h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2.1rem, 7.5vw, 2.7rem);
+  }
+
+  .company-intro p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .company-services {
+    padding: 36px 0 50px;
+  }
+
+  .company-service-grid,
+  .company-review-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .company-service-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .company-audience {
+    min-height: auto;
+    padding: 40px 16px;
+  }
+
+  .company-audience-panel {
+    padding: 28px 20px;
+  }
+
+  .company-audience-panel h2 {
+    font-size: 2rem;
+  }
+
+  .company-solutions {
+    --sol-cols: 1;
+    --sol-gap: 14px;
+    padding: 50px 0;
+  }
+
+  .company-solutions .company-container {
+    width: calc(100% - 32px);
+  }
+
+  .company-solutions h2 {
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+
+  .company-solutions .company-solution-card {
+    --card-w: 100%;
+    min-height: 220px;
+    padding: 22px;
+  }
+
+  .company-testimonials {
+    padding: 45px 0;
+  }
+
+  .company-website-cta {
+    padding: 52px 0;
+  }
+
+  .company-website-cta h2 {
+    font-size: 2.3rem;
+  }
+
+  .company-orange-strip {
+    padding: 12px 0;
+  }
+
+  .company-orange-content {
+    gap: 16px;
+    font-size: 0.95rem;
+  }
+
+  .company-grow {
+    padding: 50px 0;
+  }
+
+  .company-grow-copy h2 {
+    font-size: 2.6rem;
+  }
+
+  .company-contact-card {
+    padding: 25px 20px;
+  }
+
+  .company-contact-card a:not(.company-quote-button) {
+    font-size: 1.35rem;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .company-intro {
+    min-height: 330px;
+  }
+
+  .company-intro .company-container {
+    padding: 70px 0 85px;
+  }
+
+  .company-intro h1 {
+    font-size: 1.9rem;
+  }
+
+  .company-intro p {
+    font-size: 0.92rem;
+  }
+}
