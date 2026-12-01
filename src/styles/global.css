@@ -282,10 +282,12 @@ button {
   position: fixed;
   inset: 0;
   background: rgba(8, 12, 40, 0.65);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 20px;
-  z-index: 200;
+  overflow-y: auto;
+  z-index: 2000;
   animation: fade-in 0.2s ease;
 }
 
@@ -295,8 +297,9 @@ button {
   border-radius: 18px;
   width: 100%;
   max-width: 600px;
-  max-height: 92vh;
+  max-height: calc(100dvh - 40px);
   overflow-y: auto;
+  margin: auto;
   padding: 34px 32px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
   animation: pop-in 0.25s ease;
@@ -305,6 +308,7 @@ button {
 .modal h2 {
   font-size: 2rem;
   font-weight: 700;
+  padding-right: 36px;
 }
 
 .modal h2 span,
@@ -341,8 +345,12 @@ button {
 
 .field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.field {
+  min-width: 0;
 }
 
 .field label {
@@ -366,6 +374,7 @@ button {
 
 .field textarea {
   resize: vertical;
+  max-height: 180px;
 }
 
 .field input:focus,
@@ -404,6 +413,28 @@ button {
 .form-success a {
   color: var(--orange);
   font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 24px);
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+
+  .modal h2 {
+    font-size: 1.6rem;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 /* Animations */

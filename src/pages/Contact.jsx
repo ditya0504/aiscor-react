@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Mail, Send, CheckCircle2, Clock, ShieldCheck } from 'lucide-react';
 import { PHONE_DISPLAY, PHONE_HREF, EMAIL } from '../data.js';
 import '../styles/contact.css';
@@ -47,7 +48,19 @@ export default function Contact() {
       ===================================== */}
       <section className="ct-hero">
         <div className="ct-container ct-hero-inner">
-          <span className="ct-kicker">CONTACT US</span>
+          <div className="ct-breadcrumb-wrap">
+            <nav className="ct-breadcrumb" aria-label="Breadcrumb">
+              <Link to="/" className="ct-breadcrumb__link">
+                Home
+              </Link>
+              <span className="ct-breadcrumb__sep" aria-hidden="true">
+                »
+              </span>
+              <strong className="ct-breadcrumb__current">Contact</strong>
+            </nav>
+          </div>
+
+          
           <h1>
             Let&apos;s <span>talk</span>
           </h1>

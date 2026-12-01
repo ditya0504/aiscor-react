@@ -12,13 +12,13 @@ import ServicesPage from './pages/ServicesPage.jsx';
 import About from './pages/About.jsx';
 import Company from './pages/Company.jsx';
 import Blog from './pages/Blog.jsx';
+import BlogDetail from './pages/BlogDetail.jsx';
 
 import Websites from './pages/services/Websites.jsx';
 import CustomSoftware from './pages/services/custom-software.jsx';
 import WebApplications from './pages/services/web-applications.jsx';
 import MobileApplications from './pages/services/mobile-applications.jsx';
 
-// Replace with your exact folder name inside src/pages/ (avoid literal '...')
 import Clothing from './pages/Business Solution For/clothing.jsx';
 import RealEstate from './pages/Business Solution For/real-estate.jsx';
 import BeautyServices from './pages/Business Solution For/beauty-services.jsx';
@@ -104,6 +104,7 @@ export default function App() {
           <Route path="/company" element={<Company />} />
 
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
 
           <Route path="/contact" element={<Contact />} />
 

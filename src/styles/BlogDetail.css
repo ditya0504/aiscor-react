@@ -5,6 +5,10 @@
    ========================================================================== */
 
 .blog-detail-page {
+  --bd-navy: var(--navy, #101d73);
+  --bd-orange: var(--orange, #ff641f);
+  --bd-btn-orange: var(--btn-orange, #ff6b00);
+
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #111827;
   background-color: #ffffff;
@@ -12,8 +16,13 @@
   -webkit-font-smoothing: antialiased;
 }
 
+.blog-detail-page,
+.blog-detail-page * {
+  box-sizing: border-box;
+}
+
 /* ==========================================================================
-   1. Top Lavender Strip & White Article Container
+   1. Top Lavender Strip, Breadcrumb & White Article Container
    ========================================================================== */
 
 .blog-detail-section {
@@ -29,13 +38,59 @@
   padding: 0 24px;
 }
 
+/* Pill Breadcrumb (Same System Across Sub-Pages) */
+.blog-detail-page .blog-breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid #d5dce8;
+  box-shadow: 0 2px 10px rgba(16, 29, 115, 0.05);
+  color: var(--bd-btn-orange);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.blog-detail-page .blog-breadcrumb a,
+.blog-detail-page .blog-breadcrumb__link {
+  color: var(--bd-orange);
+  text-decoration: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.blog-detail-page .blog-breadcrumb a:hover,
+.blog-detail-page .blog-breadcrumb__link:hover {
+  color: var(--bd-navy);
+  opacity: 0.9;
+}
+
+.blog-detail-page .blog-breadcrumb__separator {
+  color: var(--bd-orange);
+  font-weight: 700;
+}
+
+.blog-detail-page .blog-breadcrumb strong,
+.blog-detail-page .blog-breadcrumb__current {
+  color: var(--bd-navy);
+  font-weight: 700;
+}
+
 .blog-article-card {
   background-color: #ffffff;
   padding: 56px 64px 60px;
-  border-radius: 2px;
+  border-radius: 12px;
+  border: 1px solid #e4e8f2;
+  box-shadow: 0 8px 24px rgba(16, 29, 115, 0.04);
 }
 
 .blog-article-card__title {
+  margin: 0;
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 32px;
   font-weight: 700;
@@ -47,6 +102,7 @@
 .blog-article-card__meta {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 12px;
   font-size: 13.5px;
@@ -59,7 +115,7 @@
 }
 
 /* ==========================================================================
-   2. Social Share Icons Row (Top)
+   2. Social Share Buttons Row (Top)
    ========================================================================== */
 
 .blog-article-card__share {
@@ -71,11 +127,15 @@
 }
 
 .share-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 4px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 5px;
   border: none;
   color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
   display: inline-flex;
@@ -85,7 +145,7 @@
 }
 
 .share-btn:hover {
-  opacity: 0.9;
+  opacity: 0.92;
   transform: translateY(-1px);
 }
 
@@ -106,14 +166,17 @@
 }
 
 .share-btn--email {
-  background-color: #8e949e;
+  background-color: #6b7280;
 }
 
 .share-btn--copy {
-  background-color: #8e949e;
+  background-color: #4b5563;
 }
 
 .share-btn--plus {
+  min-width: 32px;
+  padding: 0 10px;
+  font-size: 15px;
   background-color: #0066ff;
 }
 
@@ -131,7 +194,7 @@
 .blog-article-card__hero-img {
   margin-top: 28px;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
@@ -150,7 +213,7 @@
 }
 
 .blog-article-card__content p {
-  margin-bottom: 15px;
+  margin: 0 0 15px;
 }
 
 .blog-article-card__content h2 {
@@ -211,6 +274,7 @@
 }
 
 .cta-grow__heading {
+  margin: 0;
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 54px;
   font-weight: 800;
@@ -306,6 +370,12 @@
 @media (max-width: 640px) {
   .blog-detail-container {
     padding: 0 14px;
+  }
+
+  .blog-detail-page .blog-breadcrumb {
+    padding: 7px 15px;
+    font-size: 14px;
+    gap: 7px;
   }
 
   .blog-article-card {

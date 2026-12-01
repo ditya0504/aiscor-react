@@ -1,370 +1,125 @@
+import { useState, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
-import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { useQuote } from '../context/QuoteContext.jsx';
-import * as AllData from '../data.js';
-import '../styles/BlogDetail.css';
+import Header from './components/Header.jsx';
+import Footer from './components/Footer.jsx';
+import QuoteModal from './components/QuoteModal.jsx';
+import BackToTop from './components/BackToTop.jsx';
 
-const defaultBlog = {
-  id: 1,
-  slug: 'why-singapore-businesses-need-a-professional-website-in-2026',
-  title: 'Why Singapore Businesses Need a Professional Website in 2026',
-  author: 'Aiscor sg',
-  date: 'September 24, 2026',
-  image: '/images/singapore-marina-bay.webp',
-  alt: 'Singapore Marina Bay skyline',
-  sections: [
-    {
-      paragraphs: [
-        "In today's digital-first business environment, your website is often the first interaction potential customers have with your brand. A professional website helps build credibility, attract customers, and support business growth.",
-      ],
-    },
-    {
-      heading: '1. Build Trust With Potential Customers',
-      paragraphs: [
-        'A clean and modern website immediately signals professionalism. Visitors should quickly understand what your business does and how to contact you.',
-      ],
-      bullets: [
-        'What your business does',
-        'Your services and solutions',
-        'Your experience and credentials',
-        'Past projects or client results',
-        'Easy ways to contact your business',
-      ],
-    },
-    {
-      heading: '2. Improve Visibility on Search Engines',
-      paragraphs: [
-        'An SEO-friendly website helps search engines understand your business and makes it easier for potential customers to find your services online.',
-      ],
-    },
-    {
-      heading: '3. Make Your Business Available 24/7',
-      paragraphs: [
-        'Your website allows visitors to explore your services and submit enquiries even outside your regular business hours.',
-      ],
-    },
-    {
-      heading: '4. Mobile-Friendly Design Matters',
-      paragraphs: [
-        'A responsive website provides a smooth experience across smartphones, tablets, laptops, and desktop screens.',
-      ],
-    },
-    {
-      heading: '5. Turn Visitors Into Inquiries',
-      paragraphs: [
-        'Clear calls to action, contact forms, and WhatsApp buttons help turn website visitors into real business enquiries.',
-      ],
-    },
-    {
-      heading: '6. Support Your Digital Marketing',
-      paragraphs: [
-        'Your website is the central hub for SEO, Google Ads, social media marketing, email marketing, and other digital campaigns.',
-      ],
-    },
-    {
-      heading: '7. Keep Your Business Competitive',
-      paragraphs: [
-        'An updated, fast, and reliable website helps your business remain relevant and competitive.',
-      ],
-    },
-    {
-      subHeading: 'What Makes a Good Business Website?',
-      paragraphs: [
-        'A successful business website typically includes:',
-      ],
-      bullets: [
-        'Clean, modern layout',
-        'Mobile-responsive design',
-        'Fast loading performance',
-        'Clear service descriptions',
-        'Strong calls to action',
-        'SEO-ready structure',
-        'Easy navigation',
-        'Security and reliability',
-      ],
-    },
-    {
-      subHeading: 'Build a Website That Supports Business Growth',
-      paragraphs: [
-        'At AISCOR, we help businesses build modern, high-performing websites designed for usability, visibility, and growth.',
-        'Contact our team to discuss your project and discover how a stronger online presence can support your business.',
-      ],
-    },
-  ],
-};
+import Home from './pages/Home.jsx';
+import Contact from './pages/Contact.jsx';
+import ServicesPage from './pages/ServicesPage.jsx';
+import About from './pages/About.jsx';
+import Company from './pages/Company.jsx';
+import Blog from './pages/Blog.jsx';
+import BlogDetail from './pages/BlogDetail.jsx';
 
-export default function BlogDetail() {
-  const { slug } = useParams();
-  const { openQuote } = useQuote();
-  const [copied, setCopied] = useState(false);
+import Websites from './pages/services/Websites.jsx';
+import CustomSoftware from './pages/services/custom-software.jsx';
+import WebApplications from './pages/services/web-applications.jsx';
+import MobileApplications from './pages/services/mobile-applications.jsx';
 
-  const allBlogs =
-    AllData.blogsData || AllData.blogPosts || [defaultBlog];
+import Clothing from './pages/Business Solution For/clothing.jsx';
+import RealEstate from './pages/Business Solution For/real-estate.jsx';
+import BeautyServices from './pages/Business Solution For/beauty-services.jsx';
 
-  const blog =
-    allBlogs.find((item) => {
-      const itemSlug = (item.slug || '')
-        .replace(/^\/+/, '')
-        .replace(/^blogs?\//, '');
+import { QuoteContext } from './context/QuoteContext.jsx';
 
-      return itemSlug === slug;
-    }) || (
-      defaultBlog.slug === slug ? defaultBlog : null
-    );
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }, 50);
+
+        return;
+      }
+    }
+
     window.scrollTo({
       top: 0,
       behavior: 'auto',
     });
-  }, [slug]);
+  }, [pathname, hash]);
 
-  if (!blog) {
-    return (
-      <div
-        className="blog-detail-page"
-        style={{
-          padding: '100px 20px',
-          textAlign: 'center',
-        }}
-      >
-        <h2>Blog Not Found</h2>
+  return null;
+}
 
-        <Link
-          to="/blog"
-          style={{
-            color: '#e87a24',
-            marginTop: '12px',
-            display: 'inline-block',
-          }}
-        >
-          ← Back to Blogs
-        </Link>
-      </div>
-    );
-  }
-
-  const rawUrl =
-    typeof window !== 'undefined'
-      ? window.location.href
-      : '';
-
-  const pageUrl = encodeURIComponent(rawUrl);
-  const pageTitle = encodeURIComponent(blog.title);
-
-  const handleCopyLink = async () => {
-    if (!navigator.clipboard || !rawUrl) return;
-
-    try {
-      await navigator.clipboard.writeText(rawUrl);
-      setCopied(true);
-
-      setTimeout(() => {
-        setCopied(false);
-      }, 2000);
-    } catch (error) {
-      console.error('Could not copy link:', error);
-    }
-  };
-
-  const handleNativeShare = () => {
-    if (navigator.share && rawUrl) {
-      navigator.share({
-        title: blog.title,
-        url: rawUrl,
-      }).catch(() => {});
-    } else {
-      handleCopyLink();
-    }
-  };
+export default function App() {
+  const [quoteOpen, setQuoteOpen] = useState(false);
 
   return (
-    <div className="blog-detail-page">
+    <QuoteContext.Provider
+      value={{
+        openQuote: () => setQuoteOpen(true),
+      }}
+    >
+      <ScrollManager />
 
-      {/* ARTICLE */}
-      <section className="blog-detail-section">
-        <div className="blog-detail-container">
-          <article className="blog-article-card">
+      <Header />
 
-            <h1 className="blog-article-card__title">
-              {blog.title}
-            </h1>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
 
-            {/* AUTHOR AND DATE */}
-            <div className="blog-article-card__meta">
-              <span>By {blog.author || 'Aiscor sg'}</span>
-              <span className="meta-slash">/</span>
-              <time>{blog.date || 'September 24, 2026'}</time>
-            </div>
+          <Route path="/services" element={<ServicesPage />} />
 
-            {/* SOCIAL SHARING */}
-            <div
-              className="blog-article-card__share"
-              aria-label="Share this post"
-            >
-              <a
-                href={`https://api.whatsapp.com/send?text=${pageTitle}%20${pageUrl}`}
-                target="_blank"
-                rel="noreferrer"
-                className="share-btn share-btn--whatsapp"
-                aria-label="Share on WhatsApp"
-              >
-                WhatsApp
-              </a>
+          <Route path="/services/websites" element={<Websites />} />
 
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`}
-                target="_blank"
-                rel="noreferrer"
-                className="share-btn share-btn--linkedin"
-                aria-label="Share on LinkedIn"
-              >
-                LinkedIn
-              </a>
+          <Route
+            path="/services/custom-software"
+            element={<CustomSoftware />}
+          />
 
-              <a
-                href={`https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`}
-                target="_blank"
-                rel="noreferrer"
-                className="share-btn share-btn--facebook"
-                aria-label="Share on Facebook"
-              >
-                Facebook
-              </a>
+          <Route
+            path="/services/web-applications"
+            element={<WebApplications />}
+          />
 
-              <a
-                href={`https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`}
-                target="_blank"
-                rel="noreferrer"
-                className="share-btn share-btn--x"
-                aria-label="Share on X"
-              >
-                X
-              </a>
+          <Route
+            path="/services/mobile-applications"
+            element={<MobileApplications />}
+          />
 
-              <a
-                href={`mailto:?subject=${pageTitle}&body=${pageUrl}`}
-                className="share-btn share-btn--email"
-                aria-label="Share via Email"
-              >
-                Email
-              </a>
+          <Route
+            path="/mobile-applications"
+            element={<MobileApplications />}
+          />
 
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="share-btn share-btn--copy"
-                aria-label="Copy link"
-                title={copied ? 'Link copied!' : 'Copy link'}
-              >
-                {copied ? 'Copied!' : 'Copy Link'}
-              </button>
+          <Route path="/clothing" element={<Clothing />} />
 
-              <button
-                type="button"
-                onClick={handleNativeShare}
-                className="share-btn share-btn--plus"
-                aria-label="More share options"
-                title="Share"
-              >
-                +
-              </button>
-            </div>
+          <Route path="/real-estate" element={<RealEstate />} />
+          <Route path="/beauty-services" element={<BeautyServices />} />
 
-            {/* HERO IMAGE */}
-            <div className="blog-article-card__hero-img">
-              <img
-                src={blog.image}
-                alt={blog.alt || blog.title}
-              />
-            </div>
+          <Route path="/about" element={<About />} />
 
-            {/* ARTICLE CONTENT */}
-            <div className="blog-article-card__content">
-              {blog.sections?.map((sec, idx) => (
-                <div
-                  key={idx}
-                  className="blog-article-section-block"
-                >
-                  {sec.heading && (
-                    <h2>{sec.heading}</h2>
-                  )}
+          <Route path="/company" element={<Company />} />
 
-                  {sec.subHeading && (
-                    <h3>{sec.subHeading}</h3>
-                  )}
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
 
-                  {sec.paragraphs?.map((paragraph, pIdx) => (
-                    <p key={pIdx}>{paragraph}</p>
-                  ))}
+          <Route path="/contact" element={<Contact />} />
 
-                  {sec.bullets && (
-                    <ul>
-                      {sec.bullets.map((bullet, bIdx) => (
-                        <li key={bIdx}>{bullet}</li>
-                      ))}
-                    </ul>
-                  )}
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
 
-                  {sec.afterParagraphs?.map((paragraph, aIdx) => (
-                    <p key={aIdx}>{paragraph}</p>
-                  ))}
-                </div>
-              ))}
-            </div>
+      <Footer />
 
-          </article>
-        </div>
-      </section>
+      <BackToTop />
 
-      {/* READY TO GROW CTA */}
-      <section className="cta-grow-section">
-        <div className="aiscor-container cta-grow__inner">
-          <div className="cta-grow__left">
-            <h2 className="cta-grow__heading">
-              Ready to
-              <span className="cta-grow__highlight">Grow?</span>
-            </h2>
-
-            <p className="cta-grow__description">
-              Tell us what you need to build or improve and we'll get
-              back to you as soon as we can.
-            </p>
-          </div>
-
-          <div className="cta-grow__card">
-            <div className="cta-grow__contact-block">
-              <span className="cta-grow__label">Call Us</span>
-              <a
-                href="tel:+6589531551"
-                className="cta-grow__value"
-              >
-                +65 8953 1551
-              </a>
-            </div>
-
-            <div className="cta-grow__contact-block">
-              <span className="cta-grow__label">Email</span>
-              <a
-                href="mailto:Info@aiscor.com"
-                className="cta-grow__value"
-              >
-                Info@aiscor.com
-              </a>
-            </div>
-
-            <button
-              type="button"
-              className="btn btn--orange cta-grow__btn"
-              onClick={openQuote}
-            >
-              Get a Quote
-            </button>
-          </div>
-        </div>
-      </section>
-
-    </div>
+      <QuoteModal
+        open={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+      />
+    </QuoteContext.Provider>
   );
 }
