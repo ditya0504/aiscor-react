@@ -25,6 +25,22 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    <!-- GitHub Pages React Router Refresh Fix -->
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect');
+
+        if (redirect) {
+          window.history.replaceState(
+            null,
+            '',
+            '/aiscor-react' + redirect
+          );
+        }
+      })();
+    </script>
   </head>
 
   <body>
